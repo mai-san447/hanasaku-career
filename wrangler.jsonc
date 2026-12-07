@@ -1,0 +1,20 @@
+// はなさくキャリア（emko.work/hanasaku-career/）を Cloudflare Workers の静的配信で公開する設定。
+// GitHub の main にマージすると、Workers Builds（GitHub 連携）が自動で公開する。
+{
+  "name": "hanasaku-career",
+  "compatibility_date": "2026-12-01",
+  // 公開の前に、ファイルを dist/hanasaku-career/ に並べ直す（住所を /hanasaku-career/... にするため）。
+  "build": { "command": "node scripts/build-assets.mjs" },
+  "assets": {
+    "directory": "./dist",
+    "not_found_handling": "none"
+  },
+  // 切り替え前の確認用。workers.dev の住所の /hanasaku-career/ で見る。
+  "workers_dev": true,
+  // emko.work 本体の Worker（emko.work/*）より細かい route なので、こちらが優先される。
+  // DNS がオレンジの雲になるまでは効かない（それまでは GitHub Pages のまま）。
+  "routes": [
+    { "pattern": "emko.work/hanasaku-career", "zone_name": "emko.work" },
+    { "pattern": "emko.work/hanasaku-career/*", "zone_name": "emko.work" }
+  ]
+}
