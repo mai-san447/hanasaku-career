@@ -1,5 +1,5 @@
 // はなさくキャリア（emko.work/hanasaku-career/）を Cloudflare Workers の静的配信で公開する設定。
-// GitHub の main にマージすると、Workers Builds（GitHub 連携）が自動で公開する。
+// GitHub の master にマージすると、GitHub Actions（.github/workflows/deploy-cloudflare.yml）が自動で公開する。
 {
   "name": "hanasaku-career",
   "compatibility_date": "2026-12-01",

@@ -1,0 +1,32 @@
+name: Deploy to Cloudflare
+
+# master にマージしたら、Cloudflare Workers に公開する（2026-12-11〜）。
+# Cloudflare の画面の「Workers Builds」は GitHub アカウントの紐づけでつまずいたため、
+# GitHub Actions から公開する。鍵は Secrets の CLOUDFLARE_API_TOKEN（Workers 編集のみ）。
+on:
+  push:
+    branches: [master]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+# 公開が重ならないよう1本ずつ。途中で止めると中途半端になるので取り消さない
+concurrency:
+  group: deploy
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - uses: cloudflare/wrangler-action@v3
+        with:
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          wranglerVersion: "4"
+          command: deploy --config wrangler.jsonc
